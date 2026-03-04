@@ -1,0 +1,266 @@
+#!/usr/bin/env bash
+#what do u want - each category below
+#-----------------admin categories-------
+
+#computer
+#comp parm
+#env
+#Shell
+#users
+#processes
+#network-------
+#sockets
+#addresses
+#firewall
+#route gateway
+#packets tcp----
+#connection
+#programming
+#backup
+#file 
+#cpu
+#Filesystems and Disks
+
+#Memory
+#I/O
+#Daemons
+#Data Centers
+#boot, 
+#wireless
+#Printing
+#debugger
+#Virtualization
+#Kernel
+#Sessions, Controlling Terminals, and Controlling Processes
+# In Linux, the term "session" generally refers to
+#a collection of process groups that share a single controlling terminal (or none at all), primarily for the purpose of job control. 
+# Virtual Memory
+
+#todo-----------------
+#w
+#umask
+#who
+#tty
+#uptime
+#iotop
+#vmstat
+#   7 #Shell
+#164  #cpu
+#165 boot
+#166 Kernel
+#167 who -H
+
+#----------end todo
+
+
+
+#from printenv |  awk 'NR <= 10'
+#SHELL
+#NAME=ranja
+#PWD=/home/ranjan/wsl/command_monitor
+#LOGNAME=ranjan
+#HOME=/home/ranjan
+
+
+#----------
+#uniq_design
+#-------------------now dec 2025----
+#first only basics
+echo lscpu  "information about the system's CPU architecture. ---------"
+#`hostname`
+lscpu | awk 'NR <= 13'
+#printenv |  awk 'NR <= 10'
+#printenv |  awk 'NR  >= 16 && NR <= 24'
+#
+echo --------------------------------
+#------------------------------
+echo "date=" `date` \n
+#echo -e "\n"
+echo "hostname=" `hostname`
+#echo -e "\n"
+printenv |  awk 'NR == 5'
+#echo -e "\n"
+printenv |  awk 'NR ==6' 
+#&& 'NR <= 8'
+
+printenv |  awk 'BEGIN { FS = "=" } ; '$1 ==TERM' ; { print $1 }'
+#TERM=xterm-256color
+#USER=ranjan
+#DISPLAY=:0
+#PATH=
+
+# printenv |  awk 'BEGIN { FS = "=" } ;{$1=="TERM"} { print $1 }'
+printenv |  awk  '$1=="TERM" {print $2}' FS="="
+
+
+echo "USER=" `printenv |  awk  '$1=="USER" {print $2}' FS="="`
+# echo -e "\n"
+
+ echo "DISPLAY=" `printenv |  awk  '$1=="DISPLAY" {print $2}' FS="="`
+# echo -e "\n"
+ echo "PATH=" `printenv |  awk  '$1=="PATH" {print $2}' FS="="`
+# echo -e "\n"
+
+echo "SHELL=" `env |  awk  '$1=="SHELL" {print $2}' FS="="`
+# echo -e "\n"
+echo "HOME=" `env |  awk  '$1=="HOME" {print $2}' FS="="`
+# echo -e "\n"
+
+
+#https://www.geeksforgeeks.org/linux-unix/netstat-command-linux/
+
+#computer 
+#env uname df du****df du
+#w - Show who is logged on and what they are doing. admin****dirs yes admin
+#  3 last - list logins on the system****yes admin
+#  4 logname - print user´s login name- admin****yes admin
+
+# umask — get or set the file mode creation mask admin****yes admin
+#whoami****yes admin
+#who: Lists Users on the Systemyes admin
+# hostyes admin
+#tty
+#uptime
+#iotop
+#The
+#iotop command is a Linux utility for monitoring disk Input/Output (I/O) usage in real-time by process or thread. It is similar to the top command but focuses specifically on disk activity, helping system administrators identify I/O bottlenecks and processes that consume excessive disk resources.
+#vmstat
+#vmstat reports information about processes, memory, paging, block IO, traps, disks and cpu
+#   activity.
+#lscpu, nproc
+#lscpu gathers CPU architecture information from sysfs, /proc/cpuinfo and any applicable
+#       architecture-specific libraries (e.g. librtas on Powerpc).
+#nproc - print the number of processing units available
+
+du -h -c -s
+#what dir input
+
+#The
+#du command in Linux (short for disk usage) is used to estimate and display the disk space used by f`:iles and directories. 
+
+#The
+#df command in Linux (short for disk free) is a fundamental utility used to display a report of the total, used, and available disk space on all mounted file systems.
+#Explanation of Columns:
+
+#    Filesystem: The name of the storage device or source.
+ #   Size: The total capacity of the filesystem.
+  #  Used: The amount of space currently occupied.
+   # Avail: The amount of free space available for new files.
+    #Use%: The percentage of the total space that is currently in use.
+    #Mounted on: The directory (mount point) where the filesystem is attached to the system's directory hierarchy.
+
+df -h
+uname -n
+hostname
+uname -s
+uname -m
+uname -p
+uname -i
+uname -o
+
+
+
+#uname is a command-line utility that prints basic information about the operating system name and system hardware.
+#    -s, (--kernel-name) - Prints the kernel name.
+#    -n, (--nodename) - Prints the system’s node name (hostname). This is the name the system uses when communicating over the network. When used with the -n option, uname produces the same output as the hostname command.
+#    -r, (--kernel-release) - Prints the kernel release.
+#    -v, (--kernel-version) - Prints the kernel version.
+#    -m, (--machine) - Prints the name of the machine’s hardware name.
+#    -p, (--processor) - Prints the architecture of the processor.
+#    -i, (--hardware-platform) - Prints the hardware platform.
+#    -o, (--operating-system) - Print the name of the operating system. On Linux systems that is “GNU/Linux”
+#    -a, (--all) - When the -a option is used, uname behaves the same as if the -snrvmo options have been given.
+
+#Equivalents: arch is fundamentally identical to running uname -m.
+#The
+#last command in Linux is a utility used to display a list of all users who have logged in and out of the system, by searching through the /var/log/wtmp log file. 
+#last who umask stty uptime iotop lsof vmstat users lscpu, nproc
+#computer selected completed
+#computer add
+#env
+#  7 #Shell
+ #cpu
+#boot
+#Kernel
+#who -H
+
+#The
+#who command in Linux is a command-line utility used to display information about users who are currently logged into the system. It is a useful tool for system administrators to monitor active sessions and can also provide information about system boot time, the current runlevel, and more.
+
+#The umask command in Linux is used to set default permissions for files or directories the user creates.
+
+#The
+#stty command in Linux is used to change and print terminal line settings. It is a powerful tool for controlling the behavior of the terminal interface, such as defining control key actions (e.g., Ctrl+C for interrupt) or managing input/output 
+
+#The uptime command in Linux provides information about how long the system has been running, along with the number of users and the system load averages.
+
+#You can also read the /proc/uptime file to get the system uptime. /proc is a virtual or pseudo-filesystem, also known as a process information pseudo-filesystem. It contains information about the system and the processes it's currently running.
+
+#The
+#iotop command is a Linux utility that monitors and displays real-time disk Input/Output (I/O) usage per process or thread, similar in function to how the top command monitors CPU usage. It is a powerful tool for system administrators to identify processes causing high disk activity and troubleshoot performance issues. 
+#lsof command stands for List Open Files. This command provides a list of files that are opened. Basically, it gives the information to find out the files which are opened by which process.
+#vmstat command in Linux/Unix is a performance monitoring command of the system as it gives the information about processes, memory, paging, block IO, disk, and CPU scheduling. All these functionalities makes the command vmstat also known as virtual memory statistic reporter.
+#users: Displays the login names of users currently logged into the system.
+
+#AI Overview
+#In Linux, various commands are used for user management, including
+#users to list currently logged-in users, useradd to create new users, and passwd to manage passwords. 
+#Here are key Linux commands related to user management:
+#Listing Users
+
+#    users: Displays the login names of users currently logged into the system.
+#    who: Shows who is logged in, along with terminal, login time, and originating IP address.
+#    cat /etc/passwd: Displays a raw list of all user accounts (both normal and system accounts) by reading the system's password file. This file contains essential user information, except the actual password hash.
+#    getent passwd: Fetches user entries from all configured databases (local and network, e.g., LDAP), providing a complete list of users in the /etc/passwd format.
+#    awk -F':' '{ print $1}' /etc/passwd: Filters the /etc/passwd file to print only the usernames. 
+
+#Managing User Accounts
+
+#    useradd [OPTIONS] USERNAME: Creates a new user account on the system. It typically requires sudo or root privileges.
+#    adduser [OPTIONS] USERNAME: A Perl script that works similarly to useradd but often in a more interactive, user-friendly way.
+#    passwd USERNAME: Used to set or change the password for a specified user.
+#    usermod [OPTIONS] USERNAME: Modifies an existing user's information, such as changing their home directory (-d), changing their UID (-u), or adding them to supplementary groups (-aG).
+#    userdel [OPTIONS] USERNAME: Deletes a user account. Using the -r option also removes the user's home directory and mail spool. 
+
+#Viewing User Information
+
+#    id [USERNAME]: Displays the User ID (UID), primary Group ID (GID), and all supplementary groups for a user.
+#    groups [USERNAME]: Lists the groups a user belongs to.
+
+#The
+#lscpu command in Linux is a utility used to display detailed information about the CPU (Central Processing Unit) architecture of a system. It gathers data from system files like /proc/cpuinfo and sysfs and presents it in a human-readable format. 
+
+#To find the number of CPU cores:
+#bash
+
+#lscpu | grep 'CPU(s):'
+
+#To find the CPU model name:
+#bash
+
+#lscpu | grep 'Model name:'
+
+#The
+#nproc command in Linux is used to print the number of processing units (CPU cores or threads) available to the current process or the system. This is useful for optimizing workloads, such as parallel software compilation, and for system diagnostics. 
+
+#monitor tell what u want in ur words, check correct web, ai defn, just basics now, not complete, add
+
+
+echo exit; exit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
